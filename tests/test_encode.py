@@ -38,10 +38,17 @@ def test_encode_string(input_string, expected_output):
 def test_encode_list(input_list, expected_output):
     assert encode(input_list) == expected_output
 
+
 @pytest.mark.parametrize(
     ("input_dict", "expected_output"),
     [
         pytest.param({}, b"de", id="empty dictionary"),
+        pytest.param({1: b"something"}, b"di1e9:somethinge", id="basic dictionary"),
+        pytest.param(
+            {1: [2, "data"], b"test": {"more": "blah"}},
+            b"di1eli2e4:datae4:testd4:more4:blahee",
+            id="composite types",
+        ),
     ],
 )
 def test_encode_dict(input_dict, expected_output):
