@@ -1,4 +1,5 @@
-from .types import BencodeType, END_INDICATOR
+from .types import END_INDICATOR, BencodeType
+
 
 def decode_int(data: bytes) -> tuple[int, bytes]:
     finish = data.index(b"e")
@@ -50,4 +51,3 @@ def decode(data: bytes) -> BencodeType:
     value, data = decoder_function(data)
     assert data == b""
     return value
-

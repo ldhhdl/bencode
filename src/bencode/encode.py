@@ -1,4 +1,5 @@
-from .types import BencodeType 
+from .types import BencodeType
+
 
 def encode(data: BencodeType) -> bytes:
     if isinstance(data, int):
@@ -6,7 +7,9 @@ def encode(data: BencodeType) -> bytes:
     elif isinstance(data, str):
         output = f"{len(data)}:{data}"
     elif isinstance(data, list):
-        output = f"l{''.join(encode(i) for i in data)}e"
+        content = b"".join(encode(i) for i in data)
+        return b"l" + content + b"e"
     elif isinstance(data, dict):
-        output = f"d{''.join(encode(k) + encode(v) for k, v in data.items())}e"
+        content = b"".join(encode(k) + encode(v) for k, v in data.items())
+        return b"d" + content + b"e"
     return output.encode("utf-8")

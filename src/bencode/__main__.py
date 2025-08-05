@@ -1,5 +1,6 @@
 import click
-from . import BencodeType, encode, decode
+
+from . import decode
 
 
 @click.command()
