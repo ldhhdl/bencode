@@ -44,10 +44,10 @@ def get_decoder_function(marker: bytes):
 
 
 def decode(data: bytes) -> BencodeType:
-    if not data:
-        return b""
-
     decoder_function = get_decoder_function(data[0])
     value, data = decoder_function(data)
-    assert data == b""
+
+    if len(data):
+        raise ValueError("Invalid encoding, no data should remain after decoding")
+
     return value
